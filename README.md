@@ -84,7 +84,7 @@ Build:
     - SSM: change `var.enable_ssm` to `true` in [variables.tf](https://github.com/JudeQuintana/cloud-infra-lab/blob/main/variables.tf#L33).
     - RDS Proxy: change `var.enable_rds_proxy` to `true` in [variables.tf](https://github.com/JudeQuintana/cloud-infra-lab/blob/main/variables.tf#L39).
 - `terraform apply`
-  - It takes a few minutes for ASG instances to finish spinning up once apply is complete so you might get a `504 Bad Gateway` or `503 Service Temporarily Unavailable` (briefly) waiting for the EC2s to be healthy on first apply.
+  - It takes a few minutes for ASG instances to finish spinning up once apply is complete so you might get a `502 Bad Gateway` or `503 Service Temporarily Unavailable` (briefly) waiting for the EC2s to be healthy on first apply.
 - profit!
 
 Caveats:
