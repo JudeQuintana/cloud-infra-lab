@@ -84,7 +84,7 @@ Build:
     - SSM: change `var.enable_ssm` to `true` in [variables.tf](https://github.com/JudeQuintana/cloud-infra-lab/blob/main/variables.tf#L33).
     - RDS Proxy: change `var.enable_rds_proxy` to `true` in [variables.tf](https://github.com/JudeQuintana/cloud-infra-lab/blob/main/variables.tf#L39).
 - `terraform apply`
-  - It takes a few minutes for ASG instances to finish spinning up once apply is complete.
+  - It takes a few minutes for ASG instances to finish spinning up once apply is complete so you might get a `502 Bad Gateway` or `503 Service Temporarily Unavailable` (briefly) waiting for the EC2s to be healthy on first apply.
 - profit!
 
 Caveats:
@@ -108,7 +108,8 @@ Tear Down:
 
 ## Endpoints
 Health Check:
-- `https://cloud.some.domain/` -> `NGINX Health: OK: MaD GrEEtz! #End2EndBurner`
+- `https://cloud.some.domain/` -> Redirects to `/health`
+- `https://cloud.some.domain/health` -> `NGINX Health: OK: MaD GrEEtz! #End2EndBurner`
 
 RDS Connectivity Checks:
 - `https://cloud.some.domain/app1` -> `App1: MySQL Primary OK (RDS Proxy: false) or MySQL Primary ERROR`
@@ -144,6 +145,7 @@ variable "region_az_labels" {
 resource "aws_security_group_rule" "instance_egress_tcp_443_to_s3_us_east_2" {
   security_group_id = aws_security_group.instance.id
   cidr_blocks = [
+    "3.5.100.0/22",
     "52.219.212.0/22",
     "3.5.92.0/23",
     "52.219.143.0/24",
@@ -151,20 +153,30 @@ resource "aws_security_group_rule" "instance_egress_tcp_443_to_s3_us_east_2" {
     "3.5.88.0/22",
     "18.34.72.0/21",
     "3.5.128.0/22",
+    "16.15.128.0/22",
     "52.219.142.0/24",
+    "16.15.132.0/22",
+    "16.15.140.0/22",
+    "16.15.124.0/22",
     "52.219.96.0/20",
     "3.5.132.0/23",
+    "3.5.104.0/22",
     "52.219.232.0/22",
+    "3.5.108.0/22",
     "18.34.252.0/22",
     "16.12.64.0/22",
     "52.219.176.0/22",
+    "16.15.136.0/22",
     "16.12.60.0/22",
     "52.219.224.0/22",
     "52.219.80.0/20",
     "52.219.228.0/22",
+    "16.15.144.0/22",
+    "16.15.28.0/22",
     "1.178.8.0/24",
     "3.141.102.208/28",
     "3.141.102.224/28",
+    "3.2.67.0/24"
   ]
   type      = "egress"
   protocol  = "tcp"

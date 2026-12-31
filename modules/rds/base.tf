@@ -75,6 +75,11 @@ resource "aws_db_instance" "this_primary" {
       Name = local.primary_identifier
     }
   )
+
+  lifecycle {
+    # since auto minor upgrade is set to true by default in varibales
+    ignore_changes = [engine_version]
+  }
 }
 
 resource "aws_db_instance" "this_read_replica" {

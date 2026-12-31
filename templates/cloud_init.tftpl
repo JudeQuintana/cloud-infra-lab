@@ -196,8 +196,12 @@ write_files:
             proxy_pass http://127.0.0.1:8082;
           }
 
-          location / {
+          location = /health {
             return 200 "NGINX Health: OK: MaD GrEEtz! #End2EndBurner";
+          }
+
+          location = / {
+            return 301 /health;
           }
         }
       }

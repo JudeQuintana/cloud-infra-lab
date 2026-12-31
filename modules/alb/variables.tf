@@ -24,7 +24,7 @@ variable "alb" {
     })
     subnet_ids = list(string)
     target_group_health_check = optional(object({
-      path                = optional(string, "/")
+      path                = optional(string, "/health")
       matcher             = optional(string, "200")
       healthy_threshold   = optional(number, 3)
       unhealthy_threshold = optional(number, 3)
