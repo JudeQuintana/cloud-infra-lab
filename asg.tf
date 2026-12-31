@@ -4,7 +4,7 @@ data "aws_ami" "al2023" {
 
   filter {
     name   = "name"
-    values = ["al2023-ami-2023.*-x86_64"]
+    values = ["al2023-ami-2023.*"]
   }
 
   filter {
@@ -34,12 +34,7 @@ locals {
   secretsmanager_mysql = jsondecode(aws_secretsmanager_secret_version.rds.secret_string)
 
   # should use ssm intsead of rendering passwords direct into user data but good enough for now
-  cloud_init = base64encode(templatefile(
-    format("%s/templates/cloud_init.tftpl", path.module),
-    merge(
-      local.secretsmanager_mysql,
-      { rds_proxy = var.enable_rds_proxy }
-  )))
+  cloud_init = base64encode(templatefile(format("%s/templates/cloud_init.tftpl", path.module), local.secretsmanager_mysql))
 }
 
 # It's difficult to test scale-out with no load testing scripts (at the moment) but you can test the scale-in by selecting a desired capacity of 6 and watch the asg terminate unneeded instance capacity down back to 2.

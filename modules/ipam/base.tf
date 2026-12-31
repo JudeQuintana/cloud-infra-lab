@@ -4,7 +4,7 @@ locals {
   default_tags = merge({
     Environment = var.env_prefix
   }, var.tags)
-  region         = data.aws_region.this.name
+  region         = data.aws_region.this.region
   ipam_name      = format("%s-%s", var.env_prefix, var.ipam.name)
   ipv4_pool_name = format("%s-%s-%s", local.ipam_name, "private", local.region)
   # auto include the module provider region

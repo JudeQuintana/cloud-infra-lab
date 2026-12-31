@@ -2,7 +2,7 @@
 data "aws_region" "this" {}
 
 locals {
-  region = data.aws_region.this.name
+  region = data.aws_region.this.region
   default_tags = merge({
     Environment = var.env_prefix
   }, var.tags)

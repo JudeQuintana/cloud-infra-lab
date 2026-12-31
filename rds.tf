@@ -57,6 +57,7 @@ locals {
   rds_connection_with_hosts = merge(
     local.rds_connection,
     {
+      rds_proxy         = var.enable_rds_proxy
       primary_host      = local.primary_host_address
       read_replica_host = module.rds.read_replica_address
     }
