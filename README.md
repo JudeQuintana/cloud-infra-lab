@@ -84,7 +84,7 @@ Build:
     - SSM: change `var.enable_ssm` to `true` in [variables.tf](https://github.com/JudeQuintana/cloud-infra-lab/blob/main/variables.tf#L33).
     - RDS Proxy: change `var.enable_rds_proxy` to `true` in [variables.tf](https://github.com/JudeQuintana/cloud-infra-lab/blob/main/variables.tf#L39).
 - `terraform apply`
-  - It takes a few minutes for ASG instances to finish spinning up once apply is complete.
+  - It takes a few minutes for ASG instances to finish spinning up once apply is complete so you might get a `504 Bad Gateway` waiting for the EC2s to be healthy on first apply.
 - profit!
 
 Caveats:
@@ -108,7 +108,8 @@ Tear Down:
 
 ## Endpoints
 Health Check:
-- `https://cloud.some.domain/` -> `NGINX Health: OK: MaD GrEEtz! #End2EndBurner`
+- `https://cloud.some.domain/` -> Redirects to `/health`
+- `https://cloud.some.domain/health` -> `NGINX Health: OK: MaD GrEEtz! #End2EndBurner`
 
 RDS Connectivity Checks:
 - `https://cloud.some.domain/app1` -> `App1: MySQL Primary OK (RDS Proxy: false) or MySQL Primary ERROR`
